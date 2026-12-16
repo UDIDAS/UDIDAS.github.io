@@ -32,8 +32,8 @@ I'm a **PhD Candidate in Computer Science** at the University of Missouri–Kans
 
 - **Now** — PhD Candidate & Doctoral Researcher, UMKC (Aug 2023–present); passed comprehensive examination May 2026
 - **Focus** — Multimodal knowledge graphs · Trustworthy medical AI · Multi-agent LLM systems · Neuro-symbolic reasoning
-- **Publications** — 7 accepted/published (incl. NeurIPS 2026 AIM workshop oral) · 1 under review (see [publications]({{ '/publications/' | relative_url }}))
-- **Skills** — PyTorch · LangChain · CrewAI · AutoGen · RAG / LoRA · Neo4j · RDF/OWL · Medical imaging (segmentation, 3D/4D) · GCP / AWS
+- **Publications** — 8 accepted/published (incl. two at the NeurIPS 2026 AIM workshop) · 1 under review (see [publications]({{ '/publications/' | relative_url }}))
+- **Skills** — PyTorch · LangChain · CrewAI · AutoGen · RAG / LoRA · Neo4j · RDF/OWL · 3D imaging (segmentation) · GCP / AWS
 - **Education** — PhD CS, UMKC (expected 2027) · MS Data Science, UMKC (2024) · IIT Madras · Assam Engineering College
 
 <p style="margin-top: 0.6em;">
@@ -52,9 +52,10 @@ I work on making AI systems trustworthy in high-stakes clinical domains. Three t
 
 ### Current Work
 
-- **Trustworthy clinical KG construction (TrustKG)** — retrieval-grounded, uncertainty-calibrated knowledge graphs from heterogeneous clinical narratives.
-- **Surgical-oncology vision knowledge graphs** — 3D-grounded knowledge graphs from abdominal imaging for explainable surgical decision support.
-- **Airway digital-twin MMKG (Project GENESIS)** — collaboration with Children's Mercy Hospital on 4D (3D + temporal) segmentation-driven knowledge graphs of pediatric airway anatomy.
+- **Multimodal knowledge graphs: neuro-symbolic construction (dissertation)** — one graph per data type (free text, coded records, statistical tables, 3D scans, video), built by neural models that propose facts and an ontology that decides.
+- **Multi-LLM fact extraction (TRUST-KG)** — several open LLMs extract facts from documents; a calibrated model accepts each fact, sends it to human review, or rejects it.
+- **Evidence-aware multimodal agents** — agents that answer questions over 3D images and text records with tools, and decline when the evidence is missing.
+- **Collaborations** — imaging-phenotype knowledge graphs for oncology reasoning (NKC Health and the SWOG Radiation Oncology Committee), and airway-anatomy knowledge graphs toward a pediatric airway digital twin (Children's Mercy Hospital, Project GENESIS).
 
 ### Background
 
@@ -62,4 +63,4 @@ Before my PhD, I earned an **MS in Data Science and Analytics** (UMKC, 2024), a 
 
 ### Looking For
 
-I'm seeking **research internships and full-time applied/research scientist roles** in applied ML, multimodal learning, knowledge graphs, agentic AI, or clinical NLP as I approach graduation (May 2027). Feel free to [reach out](mailto:ud3d4@umkc.edu).
+I'm seeking **full-time research and engineering roles in AI** and **postdoctoral positions** in multimodal learning, LLM agents and knowledge graphs as I approach graduation (May 2027). Feel free to [reach out](mailto:ud3d4@umkc.edu).

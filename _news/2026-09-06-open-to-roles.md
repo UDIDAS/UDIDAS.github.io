@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Graduating **May 2027** — open to research internships and full-time **applied/research scientist** roles in multimodal ML, knowledge graphs, agentic AI, and clinical NLP. [Get in touch](mailto:ud3d4@umkc.edu).
+Graduating **May 2027** and open to full-time **research and engineering roles in AI** and **postdoctoral positions** in multimodal learning, LLM agents and knowledge graphs. [Get in touch](mailto:ud3d4@umkc.edu).

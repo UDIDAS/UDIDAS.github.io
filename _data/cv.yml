@@ -6,10 +6,10 @@ cv:
   location: Kansas City, MO, USA
   image: ""
   summary: >
-    PhD Candidate in Computer Science with expertise in multimodal machine learning,
-    large language models, and structured knowledge engineering. Experienced in
-    architecting robust, evaluation-first AI systems for complex reasoning tasks,
-    with demonstrated success deploying end-to-end solutions across high-stakes domains.
+    PhD Candidate in Computer Science seeking full-time research and engineering roles in AI,
+    with expertise in multimodal machine learning, large language models, and structured
+    knowledge engineering. Experienced in building evaluation-first AI systems for complex
+    reasoning tasks, with measured results on text, 3D imaging and multi-agent LLM pipelines.
 
   social_networks:
     - network: GitHub
@@ -44,7 +44,7 @@ cv:
           - AutoGen
           - RAG
           - LoRA/QLoRA Fine-Tuning
-          - Computer Vision (segmentation, 3D/4D medical imaging)
+          - Computer Vision (3D imaging, video)
           - Statistical Modeling
           - Uncertainty Quantification
           - Evaluation-First Development
@@ -73,7 +73,7 @@ cv:
         highlights:
           - Expected graduation — May 2027
           - Passed Comprehensive Examination — May 28, 2026
-          - Research focus on multimodal knowledge graphs and trustworthy medical AI
+          - Research focus on multimodal knowledge graphs and LLM agents
 
       - institution: University of Missouri, Kansas City
         location: Kansas City, MO, USA
@@ -103,11 +103,13 @@ cv:
         start_date: 2023-08
         end_date: Present
         highlights:
-          - "Trustworthy multimodal knowledge graphs (dissertation core): collaborating LLM agents transform unstructured clinical text, imaging, and segmentation into ontology-aligned multimodal knowledge graphs; vision KGs ground image-derived evidence in structured clinical context; and retrieval-grounded, uncertainty-calibrated validation (TrustKG) makes the graphs reliable enough for explainable reasoning and decision support"
-          - "KG-grounded oncology reasoning (abdominal CT): ontology-grounded imaging-phenotype KGs enabling explainable oncology reasoning and surgical decision support — a multi-institutional collaboration with NKC Health and the SWOG Radiation Oncology Committee (ongoing)"
-          - "Airway digital-twin MMKG (Project GENESIS, ongoing): extending the framework to 4D (3D + temporal) segmentation data — airway-anatomy knowledge graphs for digital-twin modeling and clinical decision support, in collaboration with Children's Mercy Hospital"
-          - "Large-scale corporate disclosure mining engine: designed the ML stack for a financial-research collaboration with CUNY Brooklyn, extracting structured disclosures from SEC 10-K filings — a FIBO-guided, retrieval-first pipeline with hybrid retrieval, NLI validation, and a LoRA-adapted quantized LLM for field extraction"
-          - "Community health web platform (Our Health Jackson County): contributed to WeListen, a React-based platform supporting regional health-disparity initiatives through community feedback and data collection"
+          - "Multimodal knowledge graphs: neuro-symbolic construction (dissertation): Raised case retrieval from nDCG@10 0.566 to 0.797 by representing 821 3D CT scans as graphs of objects and spatial relations. Neural models propose facts and an ontology decides: built one graph per data type (free text, coded records, statistical tables, 3D scans, video) at the scale of 20,000 records. Ongoing: GNNs, integration under a shared schema, and self-supervised refinement that finds missing and wrong edges."
+          - "Multi-LLM fact extraction with accept, review or reject decisions: Cut calibration error (the gap between confidence and accuracy) from 0.172 to 0.009, with 98.4% precision on auto-inserted facts at 56% coverage, by building a pipeline where multiple open LLMs (vLLM, two GPUs) extract facts from unstructured documents (clinical notes) and a calibrated model inserts each fact, sends it to human review, or rejects it; 840 records became 1.09M graph triples at ~130 notes per hour. For teams of specialized LLM agents, cut decision loss by 31% and 9% vs majority vote on two datasets at 70% coverage by deriving a reliability-weighted voting rule."
+          - "Evidence-aware multimodal agent: Cut false negatives from 32% to 4% and raised accuracy from 55% to 80% by building a question-answering agent with three tools (image measurement, hybrid text search, graph traversal) over 3D images and text records on a self-hosted 4B model; it abstains when no tool could have observed the answer. Companion work: where tool chains fail, and proposed checks at each hand-off."
+          - "Search and question answering with source-checked answers: Reached nDCG@5 0.97 vs 0.39 for a replica of the existing site search by building PRISM, a RAG system for a UMKC training catalog (release pending at prism-tac.org): FastAPI, hybrid BM25 and embedding retrieval, self-hosted LLM, SKOS/SHACL knowledge graph. To limit hallucination, a sentence is shown only if its dates, fees, links and names appear in the cited source and a second model pass judges it supported. Designed a similar stack for SEC 10-K filings with CUNY Brooklyn (entailment checks, LoRA-adapted LLM)."
+          - "KG-grounded oncology reasoning: Ontology-grounded imaging-phenotype knowledge graphs from abdominal CT for explainable oncology reasoning, toward surgical decision support; a multi-institutional collaboration with NKC Health and the SWOG Radiation Oncology Committee (ongoing)."
+          - "Airway digital-twin MMKG (Project GENESIS, ongoing): Domain-specific airway-anatomy knowledge graphs built from CT segmentation, toward a pediatric airway digital twin, in collaboration with Children’s Mercy Hospital."
+          - "County Digital Twin (opioid addiction, NSF proposal): A knowledge graph of opioid addiction for all 220 counties of Kansas and Missouri, 2013–2024, integrating 14 public data sources, with graph-grounded question answering."
 
     Work Experience:
       - company: University of Missouri, Kansas City
@@ -115,7 +117,7 @@ cv:
         location: Kansas City, MO
         start_date: 2024-08
         end_date: 2026-05
-        summary: C++ and Java course instruction, lab support, and homework grading.
+        summary: Taught C++ and Java labs to more than 60 students each semester and graded coursework.
 
       - company: University of Missouri, Kansas City
         position: Student Assistant
