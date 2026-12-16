@@ -6,7 +6,7 @@ subtitle: PhD Candidate @ <a href='https://www.umkc.edu/'>University of Missouri
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: prof_pic_talk.jpg
   image_circular: true # crops the image to make it circular
   more_info: >
     <p><b>Kansas City, MO</b></p>
