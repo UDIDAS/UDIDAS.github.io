@@ -1,0 +1,65 @@
+{% comment %}
+  Two-sided timeline for the CV page, drawn from _data/timeline.yml.
+  One vertical year axis, newest year at the top: experience on the left, education on the right.
+  A block sits at its real start and end dates and its height is its duration, so entries that
+  overlap in time appear side by side. Positions are month counts from January of start_year,
+  handed to the stylesheet as custom properties (--s, --e, --lane, --lanes). An entry that began
+  before start_year is cut at the bottom of the axis and fades out there.
+{% endcomment %}
+{% assign tl = site.data.timeline %}
+{% assign base_year = tl.start_year %}
+{% assign axis_end = tl.end | split: '-' %}
+{% assign total = axis_end[0] | minus: base_year | times: 12 | plus: axis_end[1] | minus: 1 %}
+{% assign last_year = axis_end[0] | plus: 0 %}
+{% assign now_year = site.time | date: '%Y' %}
+{% assign now_month = site.time | date: '%m' %}
+{% assign now_index = now_year | minus: base_year | times: 12 | plus: now_month %}
+{% assign sides = 'work,education' | split: ',' %}
+
+<div class="cv-timeline" style="--tl-total: {{ total }}">
+  <div class="cv-timeline-head" aria-hidden="true">
+    <span class="cv-timeline-head-work">Experience</span>
+    <span></span>
+    <span class="cv-timeline-head-education">Education</span>
+  </div>
+  <div class="cv-timeline-body">
+    {% for side in sides %}
+      <div class="cv-timeline-side cv-timeline-{{ side }}">
+        {% for item in tl[side] %}
+          {% assign from = item.start | split: '-' %}
+          {% assign s = from[0] | minus: base_year | times: 12 | plus: from[1] | minus: 1 %}
+          {% if item.end == 'present' %}
+            {% assign e = now_index %}
+          {% else %}
+            {% assign to = item.end | split: '-' %}
+            {% assign e = to[0] | minus: base_year | times: 12 | plus: to[1] %}
+          {% endif %}
+          {% assign months = e | minus: s %}
+          {% assign clipped = false %}
+          {% if s < 0 %}
+            {% assign s = 0 %}
+            {% assign clipped = true %}
+          {% endif %}
+          <a
+            class="cv-timeline-block{% if months < 5 %} cv-timeline-block-short{% elsif months < 8 %} cv-timeline-block-compact{% endif %}{% if clipped %} cv-timeline-block-clipped{% endif %}"
+            href="{{ item.href | default: '#' }}"
+            style="--s: {{ s }}; --e: {{ e }}; --lane: {{ item.lane | default: 0 }}; --lanes: {{ item.lanes | default: 1 }}; --block-color: {{ item.color }}"
+            title="{{ item.title | escape }}, {{ item.org | escape }} ({{ item.dates | escape }})"
+          >
+            <span class="cv-timeline-title">{{ item.title }}</span>
+            <span class="cv-timeline-org">{{ item.org }}</span>
+            <span class="cv-timeline-dates">{{ item.dates }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      {% if forloop.first %}
+        <div class="cv-timeline-axis" aria-hidden="true">
+          {% for year in (base_year..last_year) %}
+            {% assign m = year | minus: base_year | times: 12 %}
+            <span class="cv-timeline-year" style="--m: {{ m }}">{{ year }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

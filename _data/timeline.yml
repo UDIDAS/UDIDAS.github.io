@@ -1,0 +1,99 @@
+# Timeline on the CV page: experience on the left of the year axis, education on the right.
+# start / end are "YYYY-MM" (end may be "present"); a block is drawn from the first day of
+# start to the last day of end. dates is the text shown on the block and in its tooltip.
+# lanes = how many blocks share the side during that period; lane = which column, from the left.
+# start_year is the first year on the axis; an entry that began earlier is cut off at the bottom.
+start_year: 2019
+end: "2027-07"
+
+work:
+  - title: Doctoral Researcher
+    org: University of Missouri–Kansas City
+    start: "2023-08"
+    end: present
+    dates: Aug 2023 – Present
+    lane: 1
+    lanes: 2
+    color: "#17788f"
+    href: "#research-experience"
+
+  - title: Graduate Teaching Assistant
+    org: University of Missouri–Kansas City
+    start: "2024-08"
+    end: "2026-05"
+    dates: Aug 2024 – May 2026
+    lane: 0
+    lanes: 2
+    color: "#3f4a9a"
+    href: "#work-experience"
+
+  - title: Student Assistant
+    org: University of Missouri–Kansas City
+    start: "2023-01"
+    end: "2023-12"
+    dates: Jan 2023 – Dec 2023
+    lane: 0
+    lanes: 2
+    color: "#3d7a4b"
+    href: "#work-experience"
+
+  - title: Data Science Intern
+    org: Deepneura Technologies
+    start: "2022-03"
+    end: "2022-05"
+    dates: Mar 2022 – May 2022
+    lane: 0
+    lanes: 1
+    color: "#b03070"
+    href: "#work-experience"
+
+  - title: Junior Data Engineer
+    org: Dibwas Websoft Technologies
+    start: "2021-05"
+    end: "2021-10"
+    dates: May 2021 – Oct 2021
+    lane: 0
+    lanes: 1
+    color: "#6d54c7"
+    href: "#work-experience"
+
+education:
+  - title: PhD, Computer Science
+    org: University of Missouri–Kansas City
+    start: "2023-08"
+    end: "2027-05"
+    dates: Aug 2023 – May 2027 (expected)
+    lane: 0
+    lanes: 2
+    color: "#0a7f66"
+    href: "#education"
+
+  - title: MS, Data Science and Analytics
+    org: University of Missouri–Kansas City
+    start: "2022-08"
+    end: "2024-07"
+    dates: 2022 – Jul 2024
+    lane: 1
+    lanes: 2
+    color: "#c2415c"
+    href: "#education"
+
+  - title: Foundational Level, Programming and Data Science
+    org: Indian Institute of Technology Madras
+    start: "2020-10"
+    end: "2021-12"
+    dates: 2020 – Dec 2021
+    lane: 0
+    lanes: 1
+    color: "#1a5fa8"
+    href: "#education"
+
+  - title: BE, Electrical Engineering
+    org: Assam Engineering College
+    start: "2015-08"
+    end: "2020-02"
+    dates: 2015 – Feb 2020
+    lane: 0
+    lanes: 1
+    color: "#4b5a75"
+    href: "#education"

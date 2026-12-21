@@ -120,6 +120,15 @@ layout: default
           </div>
         {% endif %}
 
+        <!-- Timeline: experience and education on one year axis -->
+        {% if site.data.timeline %}
+          <a class="anchor" id="timeline"></a>
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Timeline</h3>
+            {% include cv/timeline.liquid %}
+          </div>
+        {% endif %}
+
         <!-- RenderCV Sections - Merge Experience and Volunteer -->
         {% comment %} First, combine Experience and Volunteer entries {% endcomment %}
         {% assign empty_array = '' | split: ',' %}
