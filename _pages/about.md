@@ -1,16 +1,13 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: PhD Candidate @ <a href='https://www.umkc.edu/'>University of Missouri–Kansas City</a> • Multimodal Knowledge Graphs • Trustworthy Medical AI
 
 profile:
   align: right
-  image: prof_pic_talk.jpg
+  image: prof_pic_outdoor.jpg
   image_circular: true # crops the image to make it circular
-  more_info: >
-    <p><b>Kansas City, MO</b></p>
-    <p><a href="mailto:ud3d4@umkc.edu">ud3d4@umkc.edu</a></p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
