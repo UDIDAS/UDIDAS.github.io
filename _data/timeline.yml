@@ -5,6 +5,8 @@
 # start_year is the first year on the axis; an entry that began earlier is cut off at the bottom.
 start_year: 2019
 end: "2027-07"
+# height of one month on the axis, in pixels
+month_px: 9
 
 work:
   - title: Doctoral Researcher

@@ -3,26 +3,28 @@
   One vertical year axis, newest year at the top: experience on the left, education on the right.
   A block sits at its real start and end dates and its height is its duration, so entries that
   overlap in time appear side by side. Positions are month counts from January of start_year,
-  handed to the stylesheet as custom properties (--s, --e, --lane, --lanes). An entry that began
-  before start_year is cut at the bottom of the axis and fades out there.
+  turned into pixels here (month_px per month) and written as inline styles: the site's CSS
+  minifier breaks calc() over custom properties, so the stylesheet does no arithmetic.
+  An entry that began before start_year is cut at the bottom of the axis and fades out there.
 {% endcomment %}
 {% assign tl = site.data.timeline %}
 {% assign base_year = tl.start_year %}
 {% assign axis_end = tl.end | split: '-' %}
 {% assign total = axis_end[0] | minus: base_year | times: 12 | plus: axis_end[1] | minus: 1 %}
 {% assign last_year = axis_end[0] | plus: 0 %}
+{% assign pm = tl.month_px | default: 9 %}
 {% assign now_year = site.time | date: '%Y' %}
 {% assign now_month = site.time | date: '%m' %}
 {% assign now_index = now_year | minus: base_year | times: 12 | plus: now_month %}
 {% assign sides = 'work,education' | split: ',' %}
 
-<div class="cv-timeline" style="--tl-total: {{ total }}">
+<div class="cv-timeline">
   <div class="cv-timeline-head" aria-hidden="true">
     <span class="cv-timeline-head-work">Experience</span>
     <span></span>
     <span class="cv-timeline-head-education">Education</span>
   </div>
-  <div class="cv-timeline-body">
+  <div class="cv-timeline-body" style="height: {{ total | times: pm }}px">
     {% for side in sides %}
       <div class="cv-timeline-side cv-timeline-{{ side }}">
         {% for item in tl[side] %}
@@ -35,6 +37,8 @@
             {% assign e = to[0] | minus: base_year | times: 12 | plus: to[1] %}
           {% endif %}
           {% assign months = e | minus: s %}
+          {% assign lane = item.lane | default: 0 %}
+          {% assign lanes = item.lanes | default: 1 %}
           {% assign clipped = false %}
           {% if s < 0 %}
             {% assign s = 0 %}
@@ -43,7 +47,7 @@
           <a
             class="cv-timeline-block{% if months < 5 %} cv-timeline-block-short{% elsif months < 8 %} cv-timeline-block-compact{% endif %}{% if clipped %} cv-timeline-block-clipped{% endif %}"
             href="{{ item.href | default: '#' }}"
-            style="--s: {{ s }}; --e: {{ e }}; --lane: {{ item.lane | default: 0 }}; --lanes: {{ item.lanes | default: 1 }}; --block-color: {{ item.color }}"
+            style="top: {{ total | minus: e | times: pm }}px; height: {{ e | minus: s | times: pm }}px; left: {{ lane | times: 100.0 | divided_by: lanes }}%; width: {{ 100.0 | divided_by: lanes }}%; background-color: {{ item.color }}"
             title="{{ item.title | escape }}, {{ item.org | escape }} ({{ item.dates | escape }})"
           >
             <span class="cv-timeline-title">{{ item.title }}</span>
@@ -56,7 +60,7 @@
         <div class="cv-timeline-axis" aria-hidden="true">
           {% for year in (base_year..last_year) %}
             {% assign m = year | minus: base_year | times: 12 %}
-            <span class="cv-timeline-year" style="--m: {{ m }}">{{ year }}</span>
+            <span class="cv-timeline-year" style="top: {{ total | minus: m | times: pm }}px">{{ year }}</span>
           {% endfor %}
         </div>
       {% endif %}
