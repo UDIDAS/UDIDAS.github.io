@@ -3,7 +3,7 @@
 # start to the last day of end. dates is the text shown on the block and in its tooltip.
 # lanes = how many blocks share the side during that period; lane = which column, from the left.
 # start_year is the first year on the axis; an entry that began earlier is cut off at the bottom.
-start_year: 2019
+start_year: 2015
 end: "2027-07"
 # height of one month on the axis, in pixels
 month_px: 9
