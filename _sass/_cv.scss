@@ -307,6 +307,7 @@ a.cv-timeline-block:focus {
 .cv-timeline-org,
 .cv-timeline-dates {
   flex: 0 0 auto;
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -328,6 +329,31 @@ a.cv-timeline-block:focus {
   opacity: 0.93;
 }
 
+.cv-timeline-points {
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.cv-timeline-point {
+  display: block;
+  position: relative;
+  margin-bottom: 0.2rem;
+  padding-left: 0.8rem;
+}
+
+.cv-timeline-point::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+@media (max-width: 991px) {
+  .cv-timeline-points {
+    display: none;
+  }
+}
+
 /* an entry that began before the first year on the axis runs off the bottom edge */
 a.cv-timeline-block-clipped {
   border-bottom-left-radius: 0;
@@ -336,7 +362,15 @@ a.cv-timeline-block-clipped {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
 }
 
-/* under eight months there is room for the title and the organisation only */
+/* under eight months: title and organisation on one line */
+a.cv-timeline-block-compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .cv-timeline-block-compact .cv-timeline-dates {
   display: none;
 }
@@ -348,7 +382,8 @@ a.cv-timeline-block-short {
 }
 
 .cv-timeline-block-short .cv-timeline-title {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  line-height: 1;
 }
 
 .cv-timeline-block-short .cv-timeline-org,
@@ -371,8 +406,16 @@ a.cv-timeline-block-short {
   }
 
   .cv-timeline-block-short .cv-timeline-title {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     white-space: nowrap;
+  }
+
+  a.cv-timeline-block-compact {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    line-height: 1.15;
   }
 
   .cv-timeline-org,

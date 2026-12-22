@@ -5,6 +5,7 @@
   overlap in time appear side by side. Positions are month counts from January of start_year,
   turned into pixels here (month_px per month) and written as inline styles: the site's CSS
   minifier breaks calc() over custom properties, so the stylesheet does no arithmetic.
+  Years before early_before use a smaller scale (early_px), since little happens there.
   An entry that began before start_year is cut at the bottom of the axis and fades out there.
 {% endcomment %}
 {% assign tl = site.data.timeline %}
@@ -12,7 +13,11 @@
 {% assign axis_end = tl.end | split: '-' %}
 {% assign total = axis_end[0] | minus: base_year | times: 12 | plus: axis_end[1] | minus: 1 %}
 {% assign last_year = axis_end[0] | plus: 0 %}
-{% assign pm = tl.month_px | default: 9 %}
+{% assign pm = tl.month_px | default: 6 %}
+{% assign early_pm = tl.early_px | default: pm %}
+{% assign early = tl.early_before | default: base_year | minus: base_year | times: 12 %}
+{% assign early_height = early | times: early_pm %}
+{% assign height = total | minus: early | times: pm | plus: early_height %}
 {% assign now_year = site.time | date: '%Y' %}
 {% assign now_month = site.time | date: '%m' %}
 {% assign now_index = now_year | minus: base_year | times: 12 | plus: now_month %}
@@ -24,7 +29,7 @@
     <span></span>
     <span class="cv-timeline-head-education">Education</span>
   </div>
-  <div class="cv-timeline-body" style="height: {{ total | times: pm }}px">
+  <div class="cv-timeline-body" style="height: {{ height }}px">
     {% for side in sides %}
       <div class="cv-timeline-side cv-timeline-{{ side }}">
         {% for item in tl[side] %}
@@ -44,15 +49,32 @@
             {% assign s = 0 %}
             {% assign clipped = true %}
           {% endif %}
+          {% if s < early %}
+            {% assign y_start = s | times: early_pm %}
+          {% else %}
+            {% assign y_start = s | minus: early | times: pm | plus: early_height %}
+          {% endif %}
+          {% if e < early %}
+            {% assign y_end = e | times: early_pm %}
+          {% else %}
+            {% assign y_end = e | minus: early | times: pm | plus: early_height %}
+          {% endif %}
           <a
             class="cv-timeline-block{% if months < 5 %} cv-timeline-block-short{% elsif months < 8 %} cv-timeline-block-compact{% endif %}{% if clipped %} cv-timeline-block-clipped{% endif %}"
             href="{{ item.href | default: '#' }}"
-            style="top: {{ total | minus: e | times: pm }}px; height: {{ e | minus: s | times: pm }}px; left: {{ lane | times: 100.0 | divided_by: lanes }}%; width: {{ 100.0 | divided_by: lanes }}%; background-color: {{ item.color }}"
+            style="top: {{ height | minus: y_end }}px; height: {{ y_end | minus: y_start }}px; left: {{ lane | times: 100.0 | divided_by: lanes }}%; width: {{ 100.0 | divided_by: lanes }}%; background-color: {{ item.color }}"
             title="{{ item.title | escape }}, {{ item.org | escape }} ({{ item.dates | escape }})"
           >
             <span class="cv-timeline-title">{{ item.title }}</span>
             <span class="cv-timeline-org">{{ item.org }}</span>
             <span class="cv-timeline-dates">{{ item.dates }}</span>
+            {% if item.points %}
+              <span class="cv-timeline-points">
+                {% for point in item.points %}
+                  <span class="cv-timeline-point">{{ point }}</span>
+                {% endfor %}
+              </span>
+            {% endif %}
           </a>
         {% endfor %}
       </div>
@@ -60,7 +82,12 @@
         <div class="cv-timeline-axis" aria-hidden="true">
           {% for year in (base_year..last_year) %}
             {% assign m = year | minus: base_year | times: 12 %}
-            <span class="cv-timeline-year" style="top: {{ total | minus: m | times: pm }}px">{{ year }}</span>
+            {% if m < early %}
+              {% assign y_year = m | times: early_pm %}
+            {% else %}
+              {% assign y_year = m | minus: early | times: pm | plus: early_height %}
+            {% endif %}
+            <span class="cv-timeline-year" style="top: {{ height | minus: y_year }}px">{{ year }}</span>
           {% endfor %}
         </div>
       {% endif %}
