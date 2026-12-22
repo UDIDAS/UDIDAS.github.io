@@ -2,12 +2,14 @@
 # start / end are "YYYY-MM" (end may be "present"); a block is drawn from the first day of
 # start to the last day of end. dates is the text shown on the block and in its tooltip.
 # lanes = how many blocks share the side during that period; lane = which column, from the left.
-# points = short lines shown in blocks tall enough for them (wide screens only).
+# points = short lines under the dates; a block scrolls when they do not fit (hidden on phones).
 # start_year is the first year on the axis; an entry that began earlier is cut off at the bottom.
 start_year: 2015
 end: "2027-07"
 # height of one month on the axis, in pixels
-month_px: 6
+month_px: 7
+# no block is shorter than this; a short entry grows around the middle of its period
+min_px: 58
 # years before early_before are drawn at a smaller scale, early_px pixels per month
 early_before: 2020
 early_px: 2.5

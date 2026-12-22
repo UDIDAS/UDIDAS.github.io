@@ -1,7 +1,8 @@
 {% comment %}
   Two-sided timeline for the CV page, drawn from _data/timeline.yml.
   One vertical year axis, newest year at the top: experience on the left, education on the right.
-  A block sits at its real start and end dates and its height is its duration, so entries that
+  A block sits at its dates and its height follows its duration, down to a minimum (min_px) that
+  keeps short entries readable. Longer text scrolls inside the block. Entries that
   overlap in time appear side by side. Positions are month counts from January of start_year,
   turned into pixels here (month_px per month) and written as inline styles: the site's CSS
   minifier breaks calc() over custom properties, so the stylesheet does no arithmetic.
@@ -59,10 +60,17 @@
           {% else %}
             {% assign y_end = e | minus: early | times: pm | plus: early_height %}
           {% endif %}
+          {% assign block_height = y_end | minus: y_start %}
+          {% assign min_height = tl.min_px | default: 56 %}
+          {% if block_height < min_height %}
+            {% assign grow = min_height | minus: block_height | divided_by: 2.0 %}
+            {% assign y_end = y_end | plus: grow %}
+            {% assign block_height = min_height %}
+          {% endif %}
           <a
-            class="cv-timeline-block{% if months < 5 %} cv-timeline-block-short{% elsif months < 8 %} cv-timeline-block-compact{% endif %}{% if clipped %} cv-timeline-block-clipped{% endif %}"
+            class="cv-timeline-block{% if months < 8 %} cv-timeline-block-compact{% endif %}{% if clipped %} cv-timeline-block-clipped{% endif %}"
             href="{{ item.href | default: '#' }}"
-            style="top: {{ height | minus: y_end }}px; height: {{ y_end | minus: y_start }}px; left: {{ lane | times: 100.0 | divided_by: lanes }}%; width: {{ 100.0 | divided_by: lanes }}%; background-color: {{ item.color }}"
+            style="top: {{ height | minus: y_end }}px; height: {{ block_height }}px; left: {{ lane | times: 100.0 | divided_by: lanes }}%; width: {{ 100.0 | divided_by: lanes }}%; background-color: {{ item.color }}"
             title="{{ item.title | escape }}, {{ item.org | escape }} ({{ item.dates | escape }})"
           >
             <span class="cv-timeline-title">{{ item.title }}</span>
