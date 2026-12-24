@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check whether the site's publication lists match the papers folder.
 
-Source of truth: PhD\\papers\\{accepted,under_review}. Each PDF there must map
+Source of truth: PhD\\papers\\{accepted,under_review,workinprogress}. Each PDF there must map
 to a bib entry via _data/papers_manifest.yml, and every bib entry must be
 backed by a manifest row. Prints a drift report; exit 0 = in sync, 1 = drift.
 
@@ -18,6 +18,7 @@ MANIFEST = PORTFOLIO / "_data" / "papers_manifest.yml"
 BIB = {
     "accepted": PORTFOLIO / "_bibliography" / "papers.bib",
     "under_review": PORTFOLIO / "_bibliography" / "under_review.bib",
+    "workinprogress": PORTFOLIO / "_bibliography" / "in_preparation.bib",
 }
 
 
@@ -50,12 +51,12 @@ def main():
     problems = []
     manifest = load_manifest()
 
-    for status in ("accepted", "under_review"):
+    for status in BIB:
         folder = PAPERS / status
         pdfs = {p.name for p in folder.glob("*.pdf")}
         manifest_files = {f for (s, f) in manifest if s == status}
         keys_in_bib = bib_keys(BIB[status])
-        manifest_keys = {manifest[(status, f)] for f in manifest_files}
+        manifest_keys = {manifest[(status, f)] for f in manifest_files} - {"withheld"}
 
         for f in sorted(pdfs - manifest_files):
             problems.append(f"NEW PDF not on site: papers\\{status}\\{f}")
@@ -63,7 +64,7 @@ def main():
             where = [s for (s, f2) in manifest if f2 == f and s != status]
             hint = f" (manifest also lists it under {where[0]})" if where else ""
             # Say where it went, if anywhere obvious
-            for other in ("accepted", "under_review", "extra"):
+            for other in ("accepted", "under_review", "workinprogress", "rejected"):
                 if other != status and (PAPERS / other / f).exists():
                     hint = f" -> file is now in papers\\{other}"
                     break

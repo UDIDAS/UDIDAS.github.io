@@ -1,4 +1,4 @@
-# Maps PDFs in PhD\papers\{accepted,under_review} to bib keys in _bibliography/.
+# Maps PDFs in PhD\papers\{accepted,under_review,workinprogress} to bib keys in _bibliography/.
 # Maintained by the update-publications skill; checked by bin/check_publications.py.
 # A paper moved to papers\extra gets its row deleted and its bib entry removed.
 accepted:
@@ -12,3 +12,10 @@ accepted:
   36_Reasoning_Across_Modalities_NIPS_AIM26.pdf: das2026reasoningmodalities
 under_review:
   610_Beyond_Majority_Consensus_AAMAS2027.pdf: das2027beyondmajority
+  CMPB_IPKG_2026.pdf: das2026observability
+  WWW_2027_MMKG.pdf: withheld
+# "withheld" = counted on the publications page, but title and authors are not shown there.
+workinprogress:
+  BMC_DiaKG_2026.pdf: lee2026diakghealth
+  IJCAI_2027__Agreeing_for_the_Wrong_Reason.pdf: withheld
+  JBI_CPKG_GNN_2026.pdf: withheld
